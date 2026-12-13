@@ -1,0 +1,21 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="t1" group-title="Canais | Testes",Canal Teste HLS
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="t2" group-title="Canais | Testes",Canal Teste Apple
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="k1" group-title="Canais | Infantil",Canal Infantil Teste
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 group-title="Filmes | Animação",Sintel - Trailer (2010)
+https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4
+#EXTINF:-1 group-title="Filmes | Infantil",Big Buck Bunny (2008)
+https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
+#EXTINF:-1 group-title="Filmes | Drama",Exemplo Classificado [16] (2012)
+https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4
+#EXTINF:-1 group-title="Adultos +18",Item de teste adulto
+https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4
+#EXTINF:-1 group-title="Séries | Testes",Série Exemplo S01E01
+https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4
+#EXTINF:-1 group-title="Séries | Testes",Série Exemplo S01E02
+https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4
+#EXTINF:-1 group-title="Séries | Testes",Série Exemplo S02E01
+https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4

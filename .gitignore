@@ -1,0 +1,7 @@
+# Compilados e pacotes (o .zip passa do limite de 100 MB do GitHub)
+bin/
+obj/
+dist/
+
+# Preferências locais do Claude Code
+.claude/

@@ -1,0 +1,12 @@
+<Window x:Class="Filmo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Filmo" Width="1280" Height="760" MinWidth="1080" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="#141414"
+        Foreground="#F2F2F2" FontFamily="Segoe UI" UseLayoutRounding="True">
+  <Grid>
+    <ContentControl x:Name="Page" Focusable="False"/>
+    <ContentControl x:Name="Overlay" Focusable="False" Visibility="Collapsed"/>
+    <ContentControl x:Name="Player" Focusable="False" Visibility="Collapsed"/>
+  </Grid>
+</Window>

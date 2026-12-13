@@ -1,0 +1,57 @@
+<UserControl x:Class="Filmo.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel>
+    <!-- Barra superior -->
+    <DockPanel DockPanel.Dock="Top" Margin="32,12">
+      <TextBlock Text="FILMO" FontSize="28" FontWeight="Black" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="0,0,24,0"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Grid Width="170">
+          <TextBox x:Name="Search" TextChanged="Search_Changed" ToolTip="Buscar (Ctrl+F)"/>
+          <TextBlock x:Name="SearchHint" Text="🔍 Buscar títulos" Foreground="{StaticResource Muted}" Margin="11,0,0,0"
+                     VerticalAlignment="Center" IsHitTestVisible="False"/>
+        </Grid>
+        <Button Style="{StaticResource Flat}" Content="⟳" ToolTip="Atualizar listas" Click="Refresh_Click" Margin="10,0,0,0"/>
+        <Button Style="{StaticResource Flat}" Content="⚙" ToolTip="Configurações" Click="Settings_Click"/>
+        <Button x:Name="ProfileButton" Click="Profile_Click" ToolTip="Trocar de perfil" Padding="12,6"/>
+      </StackPanel>
+      <StackPanel x:Name="Nav" Orientation="Horizontal"/>
+    </DockPanel>
+    <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="32,4,32,8" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+    <Grid>
+      <ScrollViewer x:Name="RowsScroll" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="Rows" Margin="0,0,0,24"/>
+      </ScrollViewer>
+      <!-- Catálogo com categorias e filtros -->
+      <DockPanel x:Name="Browse" Visibility="Collapsed" Margin="24,0,8,0">
+        <DockPanel DockPanel.Dock="Left" Width="260" Margin="0,0,16,0">
+          <TextBlock x:Name="SidebarTitle" DockPanel.Dock="Top" Text="Categorias" FontFamily="{StaticResource FilterFont}" FontWeight="Bold" FontSize="20" Margin="10,0,0,8"/>
+          <ListBox x:Name="Categories" FontFamily="{StaticResource FilterFont}" FontSize="17" SelectionChanged="Filter_Changed"/>
+        </DockPanel>
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+          <TextBlock x:Name="CountText" FontFamily="{StaticResource FilterFont}" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,24,8"/>
+          <ComboBox x:Name="KindFilter" MinWidth="170" Margin="0,0,10,8" SelectionChanged="Filter_Changed"/>
+          <ComboBox x:Name="SortFilter" MinWidth="180" Margin="0,0,10,8" SelectionChanged="Filter_Changed"/>
+          <ComboBox x:Name="YearFilter" MinWidth="155" Margin="0,0,10,8" SelectionChanged="Filter_Changed"/>
+          <ComboBox x:Name="RatingFilter" MinWidth="175" Margin="0,0,10,8" SelectionChanged="Filter_Changed"/>
+          <CheckBox x:Name="FavoritesOnly" Content="Só favoritos" Margin="0,0,10,8" Click="Filter_Changed"/>
+          <Button Style="{StaticResource FilterButton}" Content="Limpar filtros" Margin="0,0,0,8" Click="Clear_Click"/>
+        </WrapPanel>
+        <!-- Virtualizado por linhas: listas IPTV têm dezenas de milhares de itens. -->
+        <ListBox x:Name="CardGrid" SizeChanged="Grid_SizeChanged" VirtualizingPanel.IsVirtualizing="True"
+                 VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
+          <ListBox.ItemContainerStyle>
+            <Style TargetType="ListBoxItem">
+              <Setter Property="Focusable" Value="False"/>
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListBox.ItemContainerStyle>
+        </ListBox>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>
